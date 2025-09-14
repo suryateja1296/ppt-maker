@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PPT Snapper — Multi-image PPT</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container py-4">
+    <h1 class="mb-2">PPT Snapper — Multi-image to PPT</h1>
+    <p class="text-muted">Upload multiple screenshots/photos, detect slides, crop & export a multi-slide PPT.</p>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label class="form-label">Choose images (multiple)</label>
+                    <input id="fileInput" type="file" accept="image/*" multiple class="form-control"/>
+                    <div class="form-text">Select one or several images. Then click <strong>Detect & Crop</strong>.</div>
+                </div>
+
+                <div class="col-md-6 d-flex gap-2 justify-content-end">
+                    <select id="slideSizeSelect" class="form-select form-select-sm w-auto">
+                        <option value="1280x720" selected>1280×720 (16:9)</option>
+                        <option value="1920x1080">1920×1080 (16:9)</option>
+                        <option value="1024x768">1024×768 (4:3)</option>
+                    </select>
+
+                    <button id="detectBtn" class="btn btn-primary" disabled>Detect & Crop</button>
+                    <button id="generateBtn" class="btn btn-success" disabled>Generate PPT</button>
+                    <button id="resetBtn" class="btn btn-outline-secondary">Reset</button>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <h6>Preview (processed slide)</h6>
+                    <div class="preview-box">
+                        <canvas id="outCanvas"></canvas>
+                    </div>
+                    <div id="log" class="small text-muted mt-2">Waiting for OpenCV and images...</div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6>Thumbnails (processed slides)</h6>
+                    <div id="previewContainer" class="thumb-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body small">
+            <strong>Notes:</strong> Processing is client-side only. If your images are small (low resolution) the export cannot add detail beyond the original pixels. If your browser errors on very large images you can lower the MAX_CANVAS_DIM in script.js.
+        </div>
+    </div>
+</div>
+
+<!-- Libraries (pptxgen then opencv) -->
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.10.0/dist/pptxgen.bundle.js"></script>
+<!-- Use non-async opencv.js so we can dependably attach onRuntimeInitialized; it's large but required -->
+<script src="https://docs.opencv.org/4.x/opencv.js"></script>
+
+<!-- App -->
+<script src="script.js"></script>
+</body>
+</html>
